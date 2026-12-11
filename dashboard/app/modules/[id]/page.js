@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCurriculum, getModule, getResults, getNotesHtml, REPO_URL, STATUS_LABEL } from "@/lib/data";
+import { getCurriculum, getModule, getResults, getNotesHtml, getNotebookPath, colabUrl, REPO_URL, STATUS_LABEL } from "@/lib/data";
 import KnnResults from "@/components/KnnResults";
 
 // Each algorithm gets its own results view. Add new ones here as modules are built.
@@ -23,6 +23,7 @@ export default async function ModulePage({ params }) {
   const results = getResults(id);
   const notes = getNotesHtml(id);
   const View = RESULT_VIEWS[id];
+  const nbPath = getNotebookPath(id);
 
   return (
     <>
@@ -37,6 +38,12 @@ export default async function ModulePage({ params }) {
           {m.family} · Dataset: {m.dataset.name} (
           <a href={`https://www.kaggle.com/${m.dataset.kaggle.startsWith("competitions/") ? m.dataset.kaggle : "datasets/" + m.dataset.kaggle}`}>Kaggle</a>)
         </p>
+        {nbPath && (
+          <p className="actions">
+            <a className="button" href={colabUrl(nbPath)}>Open in Colab</a>
+            <a className="small" href={`${REPO_URL}/blob/main/${nbPath}`}>View notebook on GitHub</a>
+          </p>
+        )}
       </section>
 
       <section>
@@ -46,10 +53,19 @@ export default async function ModulePage({ params }) {
 
       {results && View ? (
         <View results={results} />
+      ) : nbPath ? (
+        <section className="panel">
+          <h2>Results</h2>
+          <p className="muted">
+            Nothing yet. Work through the notebook in Colab, run the last cell, then use
+            File → Save a copy in GitHub to save it to <code>{nbPath}</code> on <code>main</code>.
+            Your results and notes will show up here after the next deploy.
+          </p>
+        </section>
       ) : (
         <section className="panel">
           <h2>Coming up</h2>
-          <p className="muted">This module hasn't started yet. Its notebook, results and notes will show up here once it's built.</p>
+          <p className="muted">This module hasn't started yet. Its notebook will show up here once it's set up.</p>
         </section>
       )}
 
@@ -60,9 +76,6 @@ export default async function ModulePage({ params }) {
         </section>
       )}
 
-      {m.status !== "planned" && (
-        <p className="small"><a href={`${REPO_URL}/tree/main/modules/${m.id}`}>Notebook and source on GitHub →</a></p>
-      )}
     </>
   );
 }

@@ -20,7 +20,8 @@ export default function KSweepChart({ data, bestK }) {
   const y = (v) => M.top + (1 - (v - yMin) / (yMax - yMin)) * (H - M.top - M.bottom);
   const yTicks = [];
   for (let t = yMin; t <= yMax + 1e-9; t += 0.02) yTicks.push(+t.toFixed(2));
-  const xTicks = ks.filter((k) => (k - 1) % 6 === 0);
+  const step = Math.max(1, Math.ceil(ks.length / 6));
+  const xTicks = ks.filter((_, i) => i % step === 0);
   const path = (key) => data.map((d, i) => `${i ? "L" : "M"}${x(d.k)},${y(d[key])}`).join("");
 
   const onMove = (e) => {
@@ -48,7 +49,7 @@ export default function KSweepChart({ data, bestK }) {
           <tbody>
             {data.map((d) => (
               <tr key={d.k} className={d.k === bestK ? "best" : ""}>
-                <td>{d.k}{d.k === bestK ? " (best)" : ""}</td>
+                <td>{d.k}{d.k === bestK ? " (chosen)" : ""}</td>
                 <td>{(d.train_acc * 100).toFixed(1)}%</td>
                 <td>{(d.cv_acc * 100).toFixed(1)}%</td>
               </tr>
@@ -70,8 +71,10 @@ export default function KSweepChart({ data, bestK }) {
             ))}
             <text className="axis" x={(M.left + W - M.right) / 2} y={H - 4} textAnchor="middle">k (number of neighbours)</text>
 
+            {ks.includes(bestK) && <>
             <line className="best-line" x1={x(bestK)} x2={x(bestK)} y1={M.top} y2={H - M.bottom} />
-            <text className="axis" x={x(bestK) + 4} y={M.top + 10}>best k = {bestK}</text>
+            <text className="axis" x={x(bestK) + 4} y={M.top + 10}>chosen k = {bestK}</text>
+            </>}
 
             {SERIES.map((s) => (
               <g key={s.key} className={s.cls}>

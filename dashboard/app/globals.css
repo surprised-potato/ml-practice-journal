@@ -122,3 +122,7 @@ h3 { font-size: 1.05rem; margin: 0.4rem 0 0.2rem; }
 .prose h2 { font-size: 1rem; margin: 1.2rem 0 0.4rem; }
 .prose ul { padding-left: 1.2rem; margin: 0.3rem 0; }
 .prose code { background: var(--bg); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+.actions { display: flex; gap: 16px; align-items: center; margin-top: 0.8rem; }
+.button { background: var(--series-1); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+.button:hover { text-decoration: none; filter: brightness(1.08); }
+.panel code { background: var(--bg); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }

@@ -26,8 +26,8 @@ export default function KnnResults({ results: r }) {
       <section className="panel">
         <h2>Choosing k</h2>
         <p className="muted small">
-          Training accuracy against 5-fold cross-validated accuracy for odd k from 1 to {r.k_sweep.at(-1).k}.
-          Best CV accuracy is {pct(best.cv_acc)} at k = {r.best_k}. At k = 1 the model scores 100% on data it has memorised.
+          Training accuracy against cross-validated accuracy for k from {r.k_sweep[0].k} to {r.k_sweep.at(-1).k}.
+          {best && <> Chosen k = {r.best_k}, with CV accuracy {pct(best.cv_acc)}.</>}
         </p>
         <KSweepChart data={r.k_sweep} bestK={r.best_k} />
       </section>
