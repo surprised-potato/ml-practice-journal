@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+# Raw datasets (download locally, don't commit)
+data/
+# Node / Next.js
+node_modules/
+dashboard/.next/
+dashboard/out/
+.vercel
+.DS_Store
