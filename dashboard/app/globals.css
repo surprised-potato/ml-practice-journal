@@ -61,7 +61,7 @@ h3 { font-size: 1.05rem; margin: 0.4rem 0 0.2rem; }
 
 .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; transition: border-color 0.15s; }
-.card a { display: block; padding: 14px 16px; color: inherit; text-decoration: none; height: 100%; }
+.card > a:first-child { display: block; padding: 14px 16px; color: inherit; text-decoration: none; }
 .card:hover { border-color: var(--accent); }
 .card.planned { opacity: 0.72; }
 .card.planned:hover { opacity: 1; }
@@ -126,3 +126,6 @@ h3 { font-size: 1.05rem; margin: 0.4rem 0 0.2rem; }
 .button { background: var(--series-1); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
 .button:hover { text-decoration: none; filter: brightness(1.08); }
 .panel code { background: var(--bg); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+.card { display: flex; flex-direction: column; }
+.card a:first-child { flex: 1; }
+.card-colab { display: block; padding: 8px 16px 12px; font-size: 0.85rem; font-weight: 600; border-top: 1px solid var(--border); }

@@ -6,7 +6,7 @@ import { marked } from "marked";
 const ROOT = path.join(process.cwd(), "..");
 export const REPO = "surprised-potato/ml-practice-journal";
 export const REPO_URL = `https://github.com/${REPO}`;
-export const STATUS_LABEL = { planned: "Planned", "in-progress": "In progress", done: "Done" };
+export const STATUS_LABEL = { planned: "Not started", "in-progress": "In progress", done: "Done" };
 
 // Printed by the notebook's last cell; the dashboard reads it from the saved outputs.
 const RESULTS_MARKER = "DASHBOARD_RESULTS:";

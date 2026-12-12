@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCurriculum, STATUS_LABEL } from "@/lib/data";
+import { getCurriculum, getNotebookPath, colabUrl, STATUS_LABEL } from "@/lib/data";
 
 export default function Home() {
   const { title, subtitle, modules } = getCurriculum();
@@ -43,9 +43,11 @@ export default function Home() {
               <p className="small">Dataset: {m.dataset.name}</p>
             </>
           );
+          const nb = getNotebookPath(m.id);
           return (
             <li key={m.id} className={`card ${m.status}`}>
               <Link href={`/modules/${m.id}/`}>{body}</Link>
+              {nb && <a className="card-colab" href={colabUrl(nb)}>Open in Colab ↗</a>}
             </li>
           );
         })}

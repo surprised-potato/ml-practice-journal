@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCurriculum, getModule, getResults, getNotesHtml, getNotebookPath, colabUrl, REPO_URL, STATUS_LABEL } from "@/lib/data";
 import KnnResults from "@/components/KnnResults";
+import MetricsResults from "@/components/MetricsResults";
 
 // Each algorithm gets its own results view. Add new ones here as modules are built.
 const RESULT_VIEWS = { "01-knn": KnnResults };
@@ -22,7 +23,7 @@ export default async function ModulePage({ params }) {
   if (!m) notFound();
   const results = getResults(id);
   const notes = getNotesHtml(id);
-  const View = RESULT_VIEWS[id];
+  const View = RESULT_VIEWS[id] ?? (results?.metrics ? MetricsResults : null);
   const nbPath = getNotebookPath(id);
 
   return (
@@ -65,7 +66,7 @@ export default async function ModulePage({ params }) {
       ) : (
         <section className="panel">
           <h2>Coming up</h2>
-          <p className="muted">This module hasn't started yet. Its notebook will show up here once it's set up.</p>
+          <p className="muted">This module doesn't have a notebook yet.</p>
         </section>
       )}
 

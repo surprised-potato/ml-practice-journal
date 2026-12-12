@@ -1,23 +1,23 @@
 # ML Practice Journal
 
-A hands-on journal of learning classic machine learning, one algorithm per module, from K-Nearest Neighbors to PCA. Each module is a starter notebook that I work through in Google Colab. When I save it back to GitHub, the dashboard picks up my results and notes from the notebook automatically.
+A hands-on journal of learning classic machine learning, one algorithm per module, from K-Nearest Neighbors to PCA. Every module has a starter notebook that I work through in Google Colab. When I save it back to GitHub, the dashboard picks up my results and notes from the notebook automatically.
 
 ## Modules
 
-| # | Topic | Dataset | Status |
-|---|-------|---------|--------|
-| 1 | [K-Nearest Neighbors](modules/01-knn) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/surprised-potato/ml-practice-journal/blob/main/modules/01-knn/knn.ipynb) | Breast Cancer Wisconsin | In progress |
-| 2 | Linear Regression | Medical Cost (insurance) | Planned |
-| 3 | Logistic Regression | Titanic | Planned |
-| 4 | Naive Bayes | SMS Spam Collection | Planned |
-| 5 | Decision Trees | Mushroom Classification | Planned |
-| 6 | Random Forests and Boosting | Telco Customer Churn | Planned |
-| 7 | Support Vector Machines | Digit Recognizer (MNIST) | Planned |
-| 8 | K-Means Clustering | Mall Customer Segmentation | Planned |
-| 9 | Hierarchical Clustering | Country Data | Planned |
-| 10 | DBSCAN | Credit Card Clustering | Planned |
-| 11 | PCA | Fashion-MNIST | Planned |
-| 12 | Capstone | Customer Personality Analysis | Planned |
+| # | Topic | Open | Dataset | Status |
+|---|-------|------|---------|--------|
+| 1 | [K-Nearest Neighbors](modules/01-knn) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/surprised-potato/ml-practice-journal/blob/main/modules/01-knn/knn.ipynb) | Breast Cancer Wisconsin (Diagnostic) | In progress |
+| 2 | [Linear Regression](modules/02-linear-regression) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/surprised-potato/ml-practice-journal/blob/main/modules/02-linear-regression/linear_regression.ipynb) | Medical Cost Personal (insurance) | Not started |
+| 3 | [Logistic Regression](modules/03-logistic-regression) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/surprised-potato/ml-practice-journal/blob/main/modules/03-logistic-regression/logistic_regression.ipynb) | Titanic | Not started |
+| 4 | [Naive Bayes](modules/04-naive-bayes) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/surprised-potato/ml-practice-journal/blob/main/modules/04-naive-bayes/naive_bayes.ipynb) | SMS Spam Collection | Not started |
+| 5 | [Decision Trees](modules/05-decision-trees) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/surprised-potato/ml-practice-journal/blob/main/modules/05-decision-trees/decision_trees.ipynb) | Mushroom Classification | Not started |
+| 6 | [Random Forests and Boosting](modules/06-ensembles) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/surprised-potato/ml-practice-journal/blob/main/modules/06-ensembles/ensembles.ipynb) | Telco Customer Churn | Not started |
+| 7 | [Support Vector Machines](modules/07-svm) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/surprised-potato/ml-practice-journal/blob/main/modules/07-svm/svm.ipynb) | Digit Recognizer (MNIST) | Not started |
+| 8 | [K-Means Clustering](modules/08-kmeans) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/surprised-potato/ml-practice-journal/blob/main/modules/08-kmeans/kmeans.ipynb) | Mall Customer Segmentation | Not started |
+| 9 | [Hierarchical Clustering](modules/09-hierarchical) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/surprised-potato/ml-practice-journal/blob/main/modules/09-hierarchical/hierarchical.ipynb) | Unsupervised Learning on Country Data | Not started |
+| 10 | [DBSCAN](modules/10-dbscan) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/surprised-potato/ml-practice-journal/blob/main/modules/10-dbscan/dbscan.ipynb) | Credit Card Dataset for Clustering | Not started |
+| 11 | [Principal Component Analysis](modules/11-pca) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/surprised-potato/ml-practice-journal/blob/main/modules/11-pca/pca.ipynb) | Fashion-MNIST | Not started |
+| 12 | [Capstone: Customer Personality](modules/12-capstone) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/surprised-potato/ml-practice-journal/blob/main/modules/12-capstone/capstone.ipynb) | Customer Personality Analysis | Not started |
 
 The source of truth for the module list is [`curriculum.json`](curriculum.json). Change a module's `status` there (`planned`, `in-progress`, `done`) and the dashboard updates on the next deploy.
 
@@ -33,7 +33,8 @@ The source of truth for the module list is [`curriculum.json`](curriculum.json).
 ## Repo layout
 
 ```
-curriculum.json          module list, datasets, status
+curriculum.json
+datasets/                small CSVs the notebooks load (MNIST and Fashion-MNIST come from the Keras mirror)          module list, datasets, status
 modules/<id>/<topic>.ipynb   starter notebook; once saved from Colab, also your results + notes
 dashboard/               Next.js static site, deployed on Vercel
 vercel.json              tells Vercel to build dashboard/
